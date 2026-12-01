@@ -70,6 +70,12 @@ Then check each item and report it as pass, suggest, or not applicable:
 7. **Repo conventions.** A header comment stating the question, one
    query per file, uppercase keywords, one clause per line, and a file
    name numbered in run order (see `AGENTS.md`).
+8. **Row order.** A final result with more than one row and no
+   `ORDER BY`. SQL does not guarantee row order without one, even when
+   the engine happens to return rows in a stable order. Suggest an
+   `ORDER BY` on named columns that puts the rows in the order a reader
+   expects. For a `UNION ALL` of several blocks, suggest a sort column
+   that keeps the blocks in their written order.
 
 For each "suggest", show the current lines and the suggested lines side
 by side, and say in one sentence why the new form is easier to read or
@@ -89,7 +95,7 @@ One section per query, ready to paste into `sql_review.md`:
   for every row
 - For each failure: what goes wrong, how much it changes the number,
   and the proposed fix
-- Style check: the table of the 7 items above, then each suggestion
+- Style check: the table of the 8 items above, then each suggestion
   with its before and after, and whether the results matched
 - Checks that could not be run, and why
 
