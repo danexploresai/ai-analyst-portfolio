@@ -72,6 +72,11 @@ Made by the analyst. They stand until this section is changed.
 - 2026-11-16: project folder created. Dataset chosen: PaySim.
 - 2026-11-16: data profiled, see `profile.md`. First analysis queries
   run and reviewed (fraud by time period and by transaction type), see
-  `sql/08` to `sql/11` and `sql_review.md`. Nothing written in
-  `findings.md` yet.
-- Next: analyst to choose the next pattern to test.
+  `sql/08` to `sql/11` and `sql_review.md`.
+- 2026-11-18: query 12 (review rule "TRANSFER and CASH_OUT only")
+  written and reviewed. First version of `findings.md` written and
+  approved: three findings on fraud by transaction type. See
+  `process.md`.
+- Next: analyst to choose the next pattern to test inside TRANSFER and
+  CASH_OUT (amount, time of day, or TRANSFER-then-CASH_OUT sequence),
+  from the next steps in `findings.md`.
