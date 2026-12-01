@@ -117,3 +117,39 @@ holds only 0 and 1, and `step` runs from 1 to 743.
 Independent check: counted directly with a `WHERE` filter, TRANSFER or
 CASH_OUT has 2,770,409 rows and 8,213 fraud rows, and all other types
 have 3,592,211 rows and 0 fraud rows. Both match the query.
+
+# SQL review — query 06
+
+Reviewed 2026-12-01 using `skills/sql-review/SKILL.md`. Query 06 was
+written during profiling and is cited in `findings.md` (fraud total,
+fraud share, and the 16 flagged rows), so it needs the same review as
+the analysis queries. Engine: SQLite. Same table: 6,362,620 rows.
+
+## 06_label_balance.sql
+
+**Verdict: safe to use.**
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | Question match | Pass | Answers: how many rows, and what share of all rows, have each value of `isFraud` and of `isFlaggedFraud`, and how the two combine. That is the question in its header comment. |
+| 2 | Join fan-out | Not applicable | No join. The three `UNION ALL` blocks are separate breakdowns of the same table and are never added together. |
+| 3 | Dropped rows | Pass | No filter. Each block adds to 6,362,620 rows: 6,354,407 + 8,213; 6,362,604 + 16; 6,354,407 + 8,197 + 16. |
+| 4 | Nulls | Pass | 0 nulls in `isFraud` and `isFlaggedFraud`, so there is no null group and the `||` text join never returns null. |
+| 5 | Denominators | Pass | Every share is rows with that value divided by all rows in the table. The table is not empty. |
+| 6 | Double counting | Pass | Within each block, each row has one value, so it is counted once. |
+| 7 | Time boundaries | Not applicable | No time filter. |
+| 8 | Grouping | Pass | Each block groups by exactly the columns it shows. |
+
+Extra checks, all run:
+
+- Both columns are stored as integers and hold only 0 and 1, so the
+  `CAST(... AS TEXT)` labels cannot split one value into two groups.
+- The combination 0 / 1 (flagged but not fraud) does not appear in the
+  output because it has 0 rows, confirmed with a direct count. All 16
+  flagged rows are fraud.
+- Recounted straight from the CSV without SQLite: 6,362,620 rows,
+  8,213 fraud, 16 flagged, 16 both. All match the query.
+
+## Checks that could not be run
+
+None.

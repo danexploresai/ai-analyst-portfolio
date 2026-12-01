@@ -80,3 +80,22 @@ working session, newest at the bottom.
 - **Analyst review:** read `findings.md`, checked the cited numbers
   against the query outputs, and approved it as written.
 - **Changed in instructions:** nothing.
+
+## 2026-12-01 — Status update and review of query 06
+
+- **Asked:** bring the project status up to date, then review query
+  06, which `findings.md` cites but `sql_review.md` did not cover.
+- **Skill used:** `skills/sql-review/SKILL.md`.
+- **Produced:** a 2026-11-18 entry in the Current status section of the
+  project `AGENTS.md`, and a review of `sql/06_label_balance.sql` at
+  the end of `sql_review.md`.
+- **Checked:** ran query 06 read-only. Confirmed 0 nulls and only the
+  values 0 and 1 in both label columns, and that no row is flagged but
+  not fraud. Recounted from the CSV without SQLite: 6,362,620 rows,
+  8,213 fraud, 16 flagged. All match the query and `findings.md`.
+- **Corrected:** nothing. Query 06 passed every check. The Method line
+  in `findings.md` ("every query cited here passed the `sql-review`
+  skill") is now accurate.
+- **Analyst review:** not yet.
+- **Changed in instructions:** Current status in the project
+  `AGENTS.md` (committed separately).
