@@ -2,7 +2,7 @@
 # Runs one .sql file against the SQLite database and prints the result.
 #
 # How to run (from the project folder):
-#   python sql/run_query.py paysim.db sql/01_shape.sql
+#   python sql/run_query.py data/paysim.db sql/01_shape.sql
 
 import sqlite3
 import sys

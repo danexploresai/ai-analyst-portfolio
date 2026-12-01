@@ -4,7 +4,7 @@
 # every row and every value is loaded as it is in the file.
 #
 # How to run (from the project folder):
-#   python sql/00_load_csv_to_sqlite.py data/PS_20174392719_1491204439457_log.csv paysim.db
+#   python sql/00_load_csv_to_sqlite.py data/PS_20174392719_1491204439457_log.csv data/paysim.db
 
 import csv
 import sqlite3
