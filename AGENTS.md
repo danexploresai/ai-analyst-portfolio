@@ -49,6 +49,11 @@ skill's `SKILL.md` in full before starting.
 | Checking a SQL query before trusting its result | `skills/sql-review/SKILL.md`       |
 | Writing up results for a reader                | `skills/findings-writeup/SKILL.md` |
 
+In Claude Code, run SQL reviews through the `sql-reviewer` agent
+(`.claude/agents/sql-reviewer.md`) so the agent that wrote a query does
+not approve it. It also adds a style check that never changes the
+verdict. Other tools: run the skill in a fresh session.
+
 ## Layout
 
 ```

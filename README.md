@@ -24,6 +24,11 @@ and follows written instructions that anyone can read:
   loads when a task calls for one.
 - Each project's `process.md`: a log of what I asked, what the agent
   produced, and what I corrected.
+- [`.claude/agents/sql-reviewer.md`](.claude/agents/sql-reviewer.md):
+  an independent reviewer. The agent that writes a query never
+  approves it, the same maker-checker split used in fraud operations.
+  It also checks each query against current SQL style. This one file
+  is Claude-specific; other tools run the skill directly.
 
 The instruction file and the skills use open formats (AGENTS.md and
 Agent Skills), so the same setup works across different AI tools.
