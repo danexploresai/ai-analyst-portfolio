@@ -96,6 +96,7 @@ working session, newest at the bottom.
 - **Corrected:** nothing. Query 06 passed every check. The Method line
   in `findings.md` ("every query cited here passed the `sql-review`
   skill") is now accurate.
-- **Analyst review:** not yet.
+- **Analyst review:** read the query 06 review in `sql_review.md` and
+  agreed the query is safe to use.
 - **Changed in instructions:** Current status in the project
   `AGENTS.md` (committed separately).
